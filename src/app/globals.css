@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: #f4f9fe;
+  color: #1e2d3d;
+  overflow-x: hidden;
+  font-variant-ligatures: no-common-ligatures;
+  -webkit-font-feature-settings: "liga" 0, "clig" 0;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 40%, rgba(0,67,105,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 60%, rgba(0,67,105,0.03) 0%, transparent 50%),
+    #e8f7ff;
+}
+
+.section-warm {
+  background: linear-gradient(180deg, #f0f7fc 0%, #e4f0f8 100%);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-up { animation: fadeUp 0.65s ease-out forwards; opacity: 0; }
+.d1 { animation-delay: 80ms; }
+.d2 { animation-delay: 160ms; }
+.d3 { animation-delay: 240ms; }
+.d4 { animation-delay: 320ms; }
+.d5 { animation-delay: 400ms; }
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,67,105,0.25); }
+  50% { box-shadow: 0 0 20px 4px rgba(0,67,105,0.08); }
+}
+.cta-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,67,105,0.07);
+}
+
+.step-connector { position: relative; }
+.step-connector::after {
+  content: '';
+  position: absolute;
+  left: 27px; top: 56px; bottom: -20px;
+  width: 2px;
+  background: linear-gradient(to bottom, #004369, #5a9bae);
+  opacity: 0.15;
+}
+.step-connector:last-child::after { display: none; }
+
+.wpp-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #004369;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,67,105,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wpp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(0,67,105,0.4);
+}
+
+.tab-active {
+  background: #004369;
+  color: white;
+  box-shadow: 0 4px 16px rgba(0,67,105,0.15);
+}
+.tab-inactive {
+  background: white;
+  color: #004369;
+  border: 1.5px solid #c5dff0;
+}
+.tab-inactive:hover { background: #e8f7ff; }
